@@ -1,0 +1,32 @@
+name: multiple jobs
+
+on:
+  workflow_dispatch:
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: build application
+        run: echo "build application"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test application
+        run: echo "test application"
+
+  security:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: security application
+        run: echo "security application"
+
+  reports:
+    needs: [test,security]
+    runs-on: ubuntu-latest
+    steps:
+      - name: reports application
+        run: echo "All checks completed successfully"
