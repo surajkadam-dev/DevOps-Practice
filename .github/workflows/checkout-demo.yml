@@ -1,0 +1,21 @@
+name: checkout demo
+
+on:
+  workflow_dispatch
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+  steps:
+    - name: file before checkout
+      run: ls -la
+    
+    - name: checkout reposity
+      use: actions/checkout@v4
+
+    - name: file after checkout
+      run: ls -la
+
+    - name: read text file
+      run: cat Hello.txt
+
+    
