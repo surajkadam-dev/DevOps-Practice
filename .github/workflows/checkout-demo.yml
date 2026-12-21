@@ -10,7 +10,7 @@ jobs:
       run: ls -la
     
     - name: checkout reposity
-      use: actions/checkout@v4
+      uses: actions/checkout@v4
 
     - name: file after checkout
       run: ls -la
