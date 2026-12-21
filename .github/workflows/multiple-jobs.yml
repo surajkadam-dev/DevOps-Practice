@@ -30,3 +30,9 @@ jobs:
     steps:
       - name: reports application
         run: echo "All checks completed successfully"
+  deploy:
+    needs: reports
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy apllication
+        run: echo "deploy application"
