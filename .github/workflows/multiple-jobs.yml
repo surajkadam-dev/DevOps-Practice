@@ -15,7 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Test application
-        run: echo "test application"
+        run: |
+             echo "test application"
+              exit 1
 
   security:
     needs: build
@@ -28,11 +30,11 @@ jobs:
     needs: [test,security]
     runs-on: ubuntu-latest
     steps:
-      - name: reports application
-        run: echo "All checks completed successfully"
+      - name: Generate report
+        run: echo "Generating execution report"
   deploy:
-    needs: reports
+    needs: [test, security, report]
     runs-on: ubuntu-latest
     steps:
-      - name: deploy apllication
+      - name: deploy application
         run: echo "deploy application"
