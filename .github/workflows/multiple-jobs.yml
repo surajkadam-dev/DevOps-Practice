@@ -33,7 +33,7 @@ jobs:
       - name: Generate report
         run: echo "Generating execution report"
   deploy:
-    needs: [test, security, report]
+    needs: [test, security, reports]
     runs-on: ubuntu-latest
     steps:
       - name: deploy application
