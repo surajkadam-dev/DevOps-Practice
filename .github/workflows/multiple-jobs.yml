@@ -28,6 +28,7 @@ jobs:
 
   reports:
     needs: [test,security]
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Generate report
