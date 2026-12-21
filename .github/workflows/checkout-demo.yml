@@ -5,17 +5,17 @@ on:
 jobs:
   checkout-demo:
     runs-on: ubuntu-latest
-  steps:
-    - name: file before checkout
-      run: ls -la
+    steps:
+      - name: file before checkout
+        run: ls -la
     
-    - name: checkout reposity
-      uses: actions/checkout@v4
+      - name: checkout reposity
+        uses: actions/checkout@v4
 
-    - name: file after checkout
-      run: ls -la
+      - name: file after checkout
+        run: ls -la
 
-    - name: read text file
-      run: cat Hello.txt
+      - name: read text file
+        run: cat Hello.txt
 
     
